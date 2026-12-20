@@ -20,7 +20,7 @@ const nn = (i: number) => String(i + 1).padStart(2, '0');
         <div><dt class="label">What I did</dt><dd>{study.summary.did}</dd></div>
         <div><dt class="label">Strongest result</dt><dd>{study.summary.result}</dd></div>
       </dl>
-      <p class="cs-asof">As of {study.asOf.date}.{study.repo && <> <a class="cs-ext" href={study.repo.url} rel="noopener">{study.repo.label}</a></>}</p>
+      {study.repo && <p class="cs-asof">As of {study.asOf.date}. <a class="cs-ext" href={study.repo.url} rel="noopener">{study.repo.label}</a></p>}
       {study.scope && <p class="cs-scope">{study.scope}</p>}
     </div>
   </header>
