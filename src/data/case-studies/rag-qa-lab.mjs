@@ -15,7 +15,6 @@ export const ragCaseStudy = {
     result: 'Useful evidence in the top five for 33 of 36 answerable questions (23 of 36 at rank 1), and no security violations across 14 cross-tenant and role-denied probes.',
   },
   asOf: { commit: 'b3af7d7', date: '2026-12-10' },
-  scope: 'The repository is private, so this page links to no code.',
   sections: [
     {
       id: 'question-set',

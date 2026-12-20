@@ -365,7 +365,8 @@ test.describe('case studies: shared structure and provenance', () => {
         expect(await page.locator('.cs-summary dt').allTextContents()).toEqual(['The project', 'What I did', 'Strongest result']);
         expect(await page.locator('.cs-summary dd').allTextContents()).toEqual([study.summary.project, study.summary.did, study.summary.result]);
         await expect(page.locator('.cs-limit')).toHaveCount(study.limitations.items.length);
-        await expect(page.locator('.cs-asof')).toContainText('As of ' + study.asOf.date + '.');
+        if (study.repo) await expect(page.locator('.cs-asof')).toContainText('As of ' + study.asOf.date + '.');
+        else await expect(page.locator('.cs-asof')).toHaveCount(0);
         if (study.scope) await expect(page.locator('.cs-scope')).toHaveText(study.scope);
         for (const sel of ['.cs-toc', '.limit', '.cs-tier', '.cs-marks', '.cs-stdbasis', '#not-claimed', 'main .basis', 'main .mark, main [class*="mark--"]']) await expect(page.locator(sel), sel).toHaveCount(0);
       });
@@ -411,7 +412,7 @@ test.describe('RAG QA Lab case study: content decisions', () => {
     for (const f of ['23/36', '33/36', '24 + 12', '18/24', '5/12']) expect(text, f).toContain(f);
     expect(text).toContain('frozen split');
     expect(text).toContain('not blind');
-    expect(text).toMatch(/private/);
+    expect(text).not.toContain('The repository is private, so this page links to no code.');
     expect(text).toMatch(/not performance guarantees/);
     expect(text).toMatch(/chunk size of 800 scored higher/);
     expect(text).not.toMatch(/\bindependent (test|evaluation)\b/i);
